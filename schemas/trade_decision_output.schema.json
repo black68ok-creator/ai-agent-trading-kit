@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/trade_decision_output.schema.json",
+  "title": "LLM Trade-Gating Decision (JSON only)",
+  "description": "Strict output contract for an LLM used ONLY as a qualitative gate. The LLM cannot set quantity, price, leverage or disable stops. Unknown properties are rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action",
+    "confidence",
+    "regime",
+    "invalidation_price",
+    "reason_codes",
+    "risk_flags"
+  ],
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "ALLOW",
+        "VETO",
+        "HOLD"
+      ],
+      "description": "ALLOW lets a deterministic quant signal proceed to guardrails; VETO blocks new entries; HOLD means no change."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "regime": {
+      "type": "string",
+      "enum": [
+        "RISK_ON",
+        "RISK_OFF",
+        "NEUTRAL",
+        "EVENT_RISK",
+        "UNKNOWN"
+      ]
+    },
+    "invalidation_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "Optional price level echoed for audit; the execution engine uses its own deterministic stop and ignores any looser level."
+    },
+    "reason_codes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "NO_MATERIAL_NEWS",
+          "MACRO_EVENT_PENDING",
+          "EARNINGS_PENDING",
+          "EXCHANGE_INCIDENT",
+          "REGULATORY_ACTION",
+          "HACK_OR_EXPLOIT",
+          "DELISTING_RISK",
+          "HALT_OR_SUSPENSION",
+          "EXTREME_SENTIMENT",
+          "CONFLICTING_SOURCES",
+          "INSUFFICIENT_INFORMATION",
+          "QUANT_SIGNAL_ALIGNED",
+          "QUANT_SIGNAL_CONFLICT"
+        ]
+      }
+    },
+    "risk_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "HIGH_VOLATILITY",
+          "LOW_LIQUIDITY",
+          "FUNDING_EXTREME",
+          "BASIS_EXTREME",
+          "KIMCHI_PREMIUM_EXTREME",
+          "STALE_DATA",
+          "SOURCE_UNVERIFIED",
+          "PROMPT_INJECTION_SUSPECTED"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 280
+    }
+  }
+}

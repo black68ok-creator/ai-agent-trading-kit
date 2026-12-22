@@ -1,0 +1,1015 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Agent Stock & BTC Trading Kit - MCP / tool-calling definitions v1",
+  "version": "1.0.0",
+  "compatibility": "Each tool carries identical JSON Schema under 'inputSchema' (MCP), 'input_schema' (Anthropic tool use) and 'parameters' (OpenAI function calling). Pick the key your runtime expects.",
+  "safety_note": "All tools are paper-trading / research tools. No tool can place a live order.",
+  "tools": [
+    {
+      "name": "get_market_regime",
+      "description": "Classify the current market regime (BULL, BEAR, CHOP, HIGH_VOL) for a symbol using trend, absolute momentum and realized volatility. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "KRX",
+              "US_STOCK",
+              "UPBIT_KRW",
+              "BINANCE_SPOT"
+            ],
+            "description": "Market venue class"
+          },
+          "bars": {
+            "type": "array",
+            "minItems": 2,
+            "description": "OHLCV bars in chronological order",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "timestamp",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume"
+              ],
+              "properties": {
+                "timestamp": {
+                  "type": "string"
+                },
+                "open": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "high": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "low": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "close": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "trend_period": {
+            "type": "integer",
+            "minimum": 2,
+            "default": 50
+          },
+          "momentum_lookback": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 20
+          },
+          "max_volatility": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 0.05
+          }
+        },
+        "required": [
+          "symbol",
+          "market",
+          "bars"
+        ]
+      },
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "KRX",
+              "US_STOCK",
+              "UPBIT_KRW",
+              "BINANCE_SPOT"
+            ],
+            "description": "Market venue class"
+          },
+          "bars": {
+            "type": "array",
+            "minItems": 2,
+            "description": "OHLCV bars in chronological order",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "timestamp",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume"
+              ],
+              "properties": {
+                "timestamp": {
+                  "type": "string"
+                },
+                "open": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "high": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "low": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "close": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "trend_period": {
+            "type": "integer",
+            "minimum": 2,
+            "default": 50
+          },
+          "momentum_lookback": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 20
+          },
+          "max_volatility": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 0.05
+          }
+        },
+        "required": [
+          "symbol",
+          "market",
+          "bars"
+        ]
+      },
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "KRX",
+              "US_STOCK",
+              "UPBIT_KRW",
+              "BINANCE_SPOT"
+            ],
+            "description": "Market venue class"
+          },
+          "bars": {
+            "type": "array",
+            "minItems": 2,
+            "description": "OHLCV bars in chronological order",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "timestamp",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume"
+              ],
+              "properties": {
+                "timestamp": {
+                  "type": "string"
+                },
+                "open": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "high": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "low": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "close": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "trend_period": {
+            "type": "integer",
+            "minimum": 2,
+            "default": 50
+          },
+          "momentum_lookback": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 20
+          },
+          "max_volatility": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 0.05
+          }
+        },
+        "required": [
+          "symbol",
+          "market",
+          "bars"
+        ]
+      },
+      "output_summary": "{regime, as_of, reason_codes[]}"
+    },
+    {
+      "name": "evaluate_strategy_signal",
+      "description": "Evaluate one deterministic strategy on supplied bars and return the latest structured signal. The strategy code, not the LLM, decides BUY/EXIT/HOLD.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "KRX",
+              "US_STOCK",
+              "UPBIT_KRW",
+              "BINANCE_SPOT"
+            ],
+            "description": "Market venue class"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "volatility_breakout",
+              "dual_momentum_regime",
+              "vwap_rsi_mean_reversion",
+              "atr_chandelier_trailing_stop"
+            ]
+          },
+          "bars": {
+            "type": "array",
+            "minItems": 2,
+            "description": "OHLCV bars in chronological order",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "timestamp",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume"
+              ],
+              "properties": {
+                "timestamp": {
+                  "type": "string"
+                },
+                "open": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "high": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "low": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "close": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "params": {
+            "type": "object",
+            "description": "Optional strategy parameters"
+          }
+        },
+        "required": [
+          "symbol",
+          "market",
+          "strategy",
+          "bars"
+        ]
+      },
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "KRX",
+              "US_STOCK",
+              "UPBIT_KRW",
+              "BINANCE_SPOT"
+            ],
+            "description": "Market venue class"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "volatility_breakout",
+              "dual_momentum_regime",
+              "vwap_rsi_mean_reversion",
+              "atr_chandelier_trailing_stop"
+            ]
+          },
+          "bars": {
+            "type": "array",
+            "minItems": 2,
+            "description": "OHLCV bars in chronological order",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "timestamp",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume"
+              ],
+              "properties": {
+                "timestamp": {
+                  "type": "string"
+                },
+                "open": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "high": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "low": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "close": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "params": {
+            "type": "object",
+            "description": "Optional strategy parameters"
+          }
+        },
+        "required": [
+          "symbol",
+          "market",
+          "strategy",
+          "bars"
+        ]
+      },
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "KRX",
+              "US_STOCK",
+              "UPBIT_KRW",
+              "BINANCE_SPOT"
+            ],
+            "description": "Market venue class"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "volatility_breakout",
+              "dual_momentum_regime",
+              "vwap_rsi_mean_reversion",
+              "atr_chandelier_trailing_stop"
+            ]
+          },
+          "bars": {
+            "type": "array",
+            "minItems": 2,
+            "description": "OHLCV bars in chronological order",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "timestamp",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume"
+              ],
+              "properties": {
+                "timestamp": {
+                  "type": "string"
+                },
+                "open": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "high": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "low": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "close": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "params": {
+            "type": "object",
+            "description": "Optional strategy parameters"
+          }
+        },
+        "required": [
+          "symbol",
+          "market",
+          "strategy",
+          "bars"
+        ]
+      },
+      "output_summary": "{action, price, stop, reason_codes[], meta{}}"
+    },
+    {
+      "name": "compute_position_size",
+      "description": "Compute a guarded position size = min(fixed-fractional risk size, volatility-target size, fractional-Kelly cap, max-position cap).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "equity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "entry": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "risk_per_trade": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.02,
+            "default": 0.01
+          },
+          "target_vol": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "realized_vol": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "win_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "payoff_ratio": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "kelly_multiplier": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.5,
+            "default": 0.25
+          },
+          "max_position_pct": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1,
+            "default": 0.25
+          }
+        },
+        "required": [
+          "equity",
+          "entry",
+          "stop"
+        ]
+      },
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "equity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "entry": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "risk_per_trade": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.02,
+            "default": 0.01
+          },
+          "target_vol": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "realized_vol": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "win_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "payoff_ratio": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "kelly_multiplier": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.5,
+            "default": 0.25
+          },
+          "max_position_pct": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1,
+            "default": 0.25
+          }
+        },
+        "required": [
+          "equity",
+          "entry",
+          "stop"
+        ]
+      },
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "equity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "entry": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "risk_per_trade": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.02,
+            "default": 0.01
+          },
+          "target_vol": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "realized_vol": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "win_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "payoff_ratio": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "kelly_multiplier": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.5,
+            "default": 0.25
+          },
+          "max_position_pct": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1,
+            "default": 0.25
+          }
+        },
+        "required": [
+          "equity",
+          "entry",
+          "stop"
+        ]
+      },
+      "output_summary": "{quantity, notional, risk_amount, binding_constraint, *_qty caps}"
+    },
+    {
+      "name": "check_risk_guardrails",
+      "description": "Run deterministic pre-trade guardrails: paper-only lock, max risk per trade, daily loss circuit breaker, max drawdown halt, max open positions, cooldown, idempotency, stop required.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8
+          },
+          "timestamp": {
+            "type": "number",
+            "description": "epoch seconds"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "paper"
+            ],
+            "default": "paper",
+            "description": "Live mode is not supported by this kit"
+          }
+        },
+        "required": [
+          "symbol",
+          "side",
+          "quantity",
+          "price",
+          "idempotency_key",
+          "timestamp"
+        ]
+      },
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8
+          },
+          "timestamp": {
+            "type": "number",
+            "description": "epoch seconds"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "paper"
+            ],
+            "default": "paper",
+            "description": "Live mode is not supported by this kit"
+          }
+        },
+        "required": [
+          "symbol",
+          "side",
+          "quantity",
+          "price",
+          "idempotency_key",
+          "timestamp"
+        ]
+      },
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8
+          },
+          "timestamp": {
+            "type": "number",
+            "description": "epoch seconds"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "paper"
+            ],
+            "default": "paper",
+            "description": "Live mode is not supported by this kit"
+          }
+        },
+        "required": [
+          "symbol",
+          "side",
+          "quantity",
+          "price",
+          "idempotency_key",
+          "timestamp"
+        ]
+      },
+      "output_summary": "{allowed: bool, reasons[]}"
+    },
+    {
+      "name": "submit_paper_order",
+      "description": "Record a simulated (paper) order after guardrails pass. This kit has no exchange connector; live submission is impossible by design.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ]
+          },
+          "order_type": {
+            "type": "string",
+            "enum": [
+              "MARKET",
+              "LIMIT"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "limit_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8
+          },
+          "mode": {
+            "type": "string",
+            "const": "paper"
+          }
+        },
+        "required": [
+          "symbol",
+          "side",
+          "order_type",
+          "quantity",
+          "idempotency_key",
+          "mode"
+        ]
+      },
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ]
+          },
+          "order_type": {
+            "type": "string",
+            "enum": [
+              "MARKET",
+              "LIMIT"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "limit_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8
+          },
+          "mode": {
+            "type": "string",
+            "const": "paper"
+          }
+        },
+        "required": [
+          "symbol",
+          "side",
+          "order_type",
+          "quantity",
+          "idempotency_key",
+          "mode"
+        ]
+      },
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ]
+          },
+          "order_type": {
+            "type": "string",
+            "enum": [
+              "MARKET",
+              "LIMIT"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "limit_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8
+          },
+          "mode": {
+            "type": "string",
+            "const": "paper"
+          }
+        },
+        "required": [
+          "symbol",
+          "side",
+          "order_type",
+          "quantity",
+          "idempotency_key",
+          "mode"
+        ]
+      },
+      "output_summary": "{paper_order_id, status, simulated_fill_price}"
+    }
+  ]
+}
