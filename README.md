@@ -10,7 +10,8 @@ A zero-dependency Python 3 starter for building **paper-trading** AI agents for 
 
 The full product, **Ready-to-Use Stock & Bitcoin Auto-Trading Playbook & Kit for AI Agents v1**, adds the Korean + English playbooks for 7 techniques (formulas, fee & slippage modeling, failure modes, paper-to-live checklist), the bilingual orchestrator system prompt, and sales-ready documentation:
 
-**Store:** https://apricotgeranium.gumroad.com
+**Get the full kit ($19):** [Ready-to-Use Stock & Bitcoin Auto-Trading Playbook & Kit for AI Agents v1](https://apricotgeranium.gumroad.com/l/npyyv)  
+**All products / 전체 상품:** [apricotgeranium.gumroad.com](https://apricotgeranium.gumroad.com) · **Free starter pack / 무료 스타터 팩:** prompts, MCP security checklist & trading guardrail cheat sheet on the store.
 
 ## What's inside
 
