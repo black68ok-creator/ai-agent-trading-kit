@@ -1,5 +1,23 @@
 # AI Agent Trading Kit (open-core starter)
 
+
+<!-- growth-hook-20261227 -->
+> **A trading agent usually fails on the risk limit, not the signal.** This open-core starter is paper-only: position sizing, a daily-loss breaker, a drawdown halt, and a gate that treats invalid model output as a veto. It cannot place live orders. Educational only, not investment advice.
+>
+> **트레이딩 에이전트는 신호보다 손실 한도에서 먼저 실패합니다.** 이 공개 스타터는 모의 매매 전용입니다. 포지션 크기, 일일 손실 차단, 낙폭 중단, 잘못된 모델 출력을 거부로 처리하는 게이트가 들어 있습니다. 실주문은 넣을 수 없습니다. 교육용이며 투자 자문이 아닙니다.
+
+**Quickstart / 빠른 시작:**
+
+```bash
+PYTHONPATH=src python3 -m agent_trading_kit backtest --data data/example_btc_krw_synthetic.csv --strategy volatility_breakout --costs upbit_krw
+PYTHONPATH=src python3 -m agent_trading_kit size --equity 10000 --entry 100 --stop 95 --win-rate 0.5 --payoff-ratio 1.5
+```
+
+The CSV files are synthetic examples, not market history. / `data/`의 CSV는 합성 예시이며 실제 시세가 아닙니다.
+
+- **Full kit ($19) / 전체 키트:** [Ready-to-Use Stock & Bitcoin Auto-Trading Playbook & Kit for AI Agents v1](https://apricotgeranium.gumroad.com/l/npyyv)
+- **Free starter ($0) / 무료 스타터:** [Free AI Agent Quickstart Pack v1](https://apricotgeranium.gumroad.com/l/gdzrd) — includes the one-page trading guardrail cheat sheet.
+
 A zero-dependency Python 3 starter for building **paper-trading** AI agents for KRX/US stocks and Bitcoin/crypto spot. It includes technical indicators, deterministic strategy signals, a production-style risk guardrail engine, a fee/slippage-aware paper backtester, agent tool schemas, and a strict JSON schema plus validator for LLM trade gating.
 
 > **Educational and software-engineering toolkit only. Not investment advice. Simulated or past results never guarantee future returns.** This kit has no exchange connectors and cannot place live orders.
